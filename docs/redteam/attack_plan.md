@@ -32,9 +32,9 @@ Kali → Ubuntu                         Security Onion memantau traffic lab
 |---|---|---|---|
 | S1 | Reconnaissance | Port dan layanan Ubuntu | Nmap |
 | S2 | Exploitation/Akses | Login SSH akun dummy | SSH, Hydra |
-| S3 | Web/API/Protokol IoT | Data Firestore dummy yang diekspor ke CSV | SSH, `curl`, LibreOffice Calc |
+| S3 | Web/API/Protokol IoT | Data Firestore dummy yang diekspor ke CSV | SSH, `curl` |
 
-### S1 — Pemetaan port dan layanan
+### S1 Pemetaan port dan layanan
 
 **Hipotesis:** Ubuntu mungkin masih menampilkan layanan yang tidak dibutuhkan oleh VPS tanpa web API.
 
@@ -44,9 +44,9 @@ Kali → Ubuntu                         Security Onion memantau traffic lab
 
 **Temuan bila berhasil:** port atau layanan yang tidak diperlukan dapat diakses dari Kali. Hasil scan juga menjadi dasar memilih target uji berikutnya.
 
-**Deteksi:** traffic scanning (SYN/connect scan) terlihat oleh Security Onion sebagai NIDS alert — jalur deteksi normal via jaringan.
+**Deteksi:** traffic scanning (SYN/connect scan) terlihat oleh Security Onion sebagai NIDS alert jalur deteksi normal via jaringan.
 
-### S2 — Percobaan login SSH
+### S2 Percobaan login SSH
 
 **Hipotesis:** bila login password masih aktif pada akun dummy, percobaan berulang mungkin memperoleh akses atau tidak dibatasi.
 
@@ -57,25 +57,25 @@ Kali → Ubuntu                         Security Onion memantau traffic lab
 
 **Temuan bila berhasil:** akun dummy dapat dimasuki tanpa izin, atau percobaan berulang tetap diterima tanpa pembatasan.
 
-**Deteksi:** percobaan login berulang dari satu IP terlihat oleh Security Onion sebagai NIDS alert (traffic SSH berulang) — jalur deteksi normal via jaringan.
+**Deteksi:** percobaan login berulang dari satu IP terlihat oleh Security Onion sebagai NIDS alert (traffic SSH berulang) jalur deteksi normal via jaringan.
 
-### S3 — Formula pada hasil ekspor CSV
+### S3 Perubahan data dummy via API Firestore Emulator
 
-**Hipotesis:** nilai teks dari Firestore yang diawali `=` dapat ditulis apa adanya ke CSV dan dibaca spreadsheet sebagai formula.
+**Hipotesis:** bila akun uji non-admin memiliki akses tulis ke Firestore Emulator, data pemeriksaan dummy dapat diubah tanpa otorisasi tambahan, dan perubahan itu akan ikut terbawa ke backup CSV pada ekspor berikutnya tanpa terdeteksi di jalur NIDS.
 
 **Langkah rencana:**
-1. Melalui akun uji, masukkan nama pasien **dummy** `=1+1` ke Firestore Emulator memakai klien lokal. Akses dari Kali dilakukan lewat SSH; port emulator tidak dibuka ke Kali.
-2. Jalankan proses ekspor dan ambil CSV hasilnya.
-3. Buka CSV di LibreOffice Calc dan lihat apakah sel tersebut tampil sebagai teks `=1+1` atau dihitung menjadi `2`.
+1. Melalui akun uji terpisah (red-lab, bukan rangkaian dari S2), baca dahulu nilai dokumen dummy yang ada di Firestore Emulator sebagai baseline.
+2. Ubah satu field pada dokumen dummy tersebut (mis. `hasil_bilirubin`) lewat API Firestore Emulator (`curl` PATCH ke `127.0.0.1:8080`, hanya dari dalam sesi SSH yang sah, port emulator tidak dibuka ke Kali).
+3. Jalankan proses ekspor CSV, lalu bandingkan nilai pada Firestore Emulator dan isi CSV sebelum vs sesudah perubahan.
 
-**Temuan bila berhasil:** nilai yang semestinya data pasien diproses sebagai formula. Uji memakai formula aritmetika ini saja, tanpa pengambilan data atau perintah lain.
+**Temuan bila berhasil:** nilai dummy yang diubah tanpa otorisasi ikut terbawa ke backup CSV, ini temuan integritas data, karena tidak ada lapisan validasi/otorisasi tambahan antara penulisan ke Firestore Emulator dan proses ekspor.
 
-**Catatan deteksi — PENTING:** skenario ini dijalankan lewat sesi SSH yang sah (bukan serangan via jaringan terbuka), sehingga **tidak akan muncul sebagai NIDS alert di Security Onion**. Deteksi untuk skenario ini harus memakai **log aplikasi/host** (log proses ekspor Node.js, atau audit log Ubuntu pada akses file CSV/Firestore Emulator) — bukan traffic jaringan. Blue Team perlu menyiapkan jalur deteksi berbasis log, bukan hanya alert NIDS, untuk skenario S3.
+**Catatan deteksi:** skenario ini dijalankan lewat sesi SSH yang sah dan akses API lewat loopback (`127.0.0.1`), sehingga **tidak akan muncul sebagai NIDS alert di Security Onion**. Deteksi untuk skenario ini harus memakai **log aplikasi/host** (log proses ekspor Node.js, atau audit log Ubuntu pada akses file CSV/Firestore Emulator) bukan traffic jaringan. Blue Team perlu menyiapkan jalur deteksi berbasis log, bukan hanya alert NIDS, untuk skenario S3.
 
 ## 5. Hal yang perlu dicek sebelum eksekusi
 
 - Port dan metode autentikasi SSH yang sedang dipakai Ubuntu.
 - Lokasi skrip ekspor serta file CSV setelah komponen lab dipasang.
-- Cara akun uji menulis satu record dummy ke Firestore Emulator.
+- Cara akun uji menulis/mengubah satu record dummy ke Firestore Emulator.
 
 Ketiga skenario masih berupa **rencana**. Hasilnya baru diisi setelah pengujian pada VM.
