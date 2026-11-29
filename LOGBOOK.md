@@ -1,6 +1,6 @@
 # LOGBOOK — Kelompok 11 (TEK1314 Keamanan Siber)
 
-**Skenario Proyek:** SOC Engagement — mengamankan VPS backend BiliCheck/BILINOVA (Node.js export script + Firestore Emulator) sebagai Target Node, diuji oleh Attacker Node (Kali Linux), dipantau Monitoring Node (Security Onion).
+**Skenario Proyek:** SOC Engagement — mengamankan VPS backend BiliCheck (Node.js export script + Firestore Emulator) sebagai Target Node, diuji oleh Attacker Node (Kali Linux), dipantau Monitoring Node (Security Onion).
 
 ---
 
@@ -62,7 +62,7 @@
 - Perbaikan path `docs/Design/` → `docs/design/` dan pembaruan tautan di `README.md` agar konsisten (case-sensitive di GitHub).
 
 ## Minggu 14–15 — Final Presentation & Penyerahan Artefak (Fase 3)
-- Penyusunan Incident Report final (`docs/final/incident_report.pdf`) mengikuti struktur NIST SP 800-61r2 (Bagian V Panduan PBL Minggu 14-15).
+- Penyusunan Incident Report final (`docs/final/Incident_report.pdf`) mengikuti struktur NIST SP 800-61r2 (Bagian V Panduan PBL Minggu 14-15).
 -  Perekaman video demo Purple Team Loop (`docs/final/video_demo.mp4` atau tautan di README), menunjukkan minimal satu siklus penuh: serangan → deteksi/tidak terdeteksi → mitigasi → verifikasi ulang berhasil.
 - Penyusunan slide presentasi final (`docs/presentation-final/slides.pdf`), 10-12 slide sesuai struktur Bagian VII: ringkasan proyek, ringkasan eksekutif, status akhir hardening, demo, hasil deteksi & mitigasi seluruh skenario, kendala & pembelajaran, rekomendasi lanjutan.
 - Pembaruan `README.md` dengan ringkasan akhir proyek dan tautan ke seluruh dokumen Fase 1-3.

@@ -1,6 +1,6 @@
 # Purple Team Loop Log — BiliCheck (Kelompok 11)
 
-Dokumen ini mencatat siklus Purple Team Loop (baseline → serangan → deteksi → analisis/mitigasi → verifikasi) untuk ketiga skenario pada [`attack_plan.md`](redteam/attack_plan.md), sebagai sumber data lapangan yang dirangkum dalam [`docs/final/incident_report.pdf`](final/incident_report.pdf) Bagian 4–6.
+Dokumen ini mencatat siklus Purple Team Loop (baseline → serangan → deteksi → analisis/mitigasi → verifikasi) untuk ketiga skenario pada [`attack_plan.md`](redteam/attack_plan.md), sebagai sumber data lapangan yang dirangkum dalam [`docs/final/Incident_report.pdf`](final/Incident_report.pdf) Bagian 4–6.
 
 Seluruh waktu dicatat dalam UTC. Seluruh pengujian memakai Ubuntu lab `192.168.11.101`, Kali `192.168.11.100`, Security Onion `192.168.11.200`, dan data dummy/sintetis.
 
@@ -122,7 +122,6 @@ Seluruh waktu dicatat dalam UTC. Seluruh pengujian memakai Ubuntu lab `192.168.1
   sudo systemctl start bilicheck-export.service
   ```
 - Isi CSV setelah ekspor dibandingkan dengan baseline: nilai berubah dari `8.2` menjadi `76.9` di dalam CSV. Integritas data rusak.
-- Evidence: `S3_redlab_patch_success.png`, `S3_csv_berubah.png`
 
 ### Tahap 3: Deteksi
 - Sumber deteksi: **bukan NIDS** — seluruh aktivitas lewat loopback (`127.0.0.1`) di dalam sesi SSH sah, tidak melintasi `eth1` Security Onion.
@@ -131,7 +130,6 @@ Seluruh waktu dicatat dalam UTC. Seluruh pengujian memakai Ubuntu lab `192.168.1
   sudo journalctl -u bilicheck-export.service -n 20 --no-pager
   ```
 - Tercatat di log: log host hanya mencatat proses ekspor berjalan normal, tidak mencatat perubahan data di API Emulator.
-- Evidence: `S3_log_ekspor.png`
 
 ### Tahap 4: Analisis & Mitigasi
 - Analisis: data dummy yang diubah tanpa otorisasi ikut terbawa ke backup CSV. Hal ini terjadi karena Emulator Firebase sebelumnya berjalan tanpa Security Rules (allow all), sehingga akun lokal non-admin (`redlab`) dapat melakukan PATCH.
@@ -166,7 +164,6 @@ Seluruh waktu dicatat dalam UTC. Seluruh pengujian memakai Ubuntu lab `192.168.1
   ```
 - Waktu (UTC): 2026-11-29 14:16:00 (estimasi)
 - Hasil setelah mitigasi: `curl: (22) The requested URL returned error: 403`. Perubahan ditolak oleh Emulator. Ekspor selanjutnya dipastikan tetap aman pada nilai sebelumnya.
-- Evidence: `S3_redlab_patch_403.png`
 
 **Klasifikasi insiden (NIST SP 800-61r2):** Dampak Fungsional = Low; Dampak Informasi = Integrity Loss; Recoverability = Supplemented.
 

@@ -3,7 +3,7 @@ Kelompok 11 Siber Security TEK61-B
 
 ## Skenario Proyek
 
-Proyek ini mensimulasikan SOC Engagement untuk mengamankan infrastruktur backend proyek IoT **BiliCheck/BILINOVA**, dengan tiga entitas utama:
+Proyek ini mensimulasikan SOC Engagement untuk mengamankan infrastruktur backend proyek IoT **BiliCheck**, dengan tiga entitas utama:
 - **Attacker Node** — Kali Linux, berperan sebagai penyerang.
 - **Target Node (Korban)** — Ubuntu Server, replika VPS backend BiliCheck (Node.js export script + Firestore Emulator, menghasilkan backup CSV dari data pemeriksaan dummy).
 - **Monitoring Node** — Security Onion, memantau seluruh segmen jaringan kelompok untuk mendeteksi aktivitas mencurigakan.
@@ -25,7 +25,7 @@ Temuan utama: kontrol jaringan (UFW, perubahan port SSH, Fail2ban) efektif menah
 | [`docs/blueteam/hardening_checklist.md`](docs/blueteam/hardening_checklist.md) | 11 kontrol hardening (kategori A–C) beserta bukti sebelum/sesudah |
 | [`docs/redteam/attack_plan.md`](docs/redteam/attack_plan.md) | Hipotesis resmi tiga skenario serangan (S1–S3) |
 | [`docs/purple-team-log.md`](docs/purple-team-log.md) | Catatan baseline → serangan → deteksi → mitigasi → verifikasi per skenario |
-| [`docs/final/incident_report.pdf`](docs/final/incident_report.pdf) | Incident Report final (struktur NIST SP 800-61r2) |
+| [`docs/final/Incident_report.pdf`](docs/final/Incident_report.pdf) | Incident Report final (struktur NIST SP 800-61r2) |
 | [`docs/final/video_demo.mp4`](docs/final/video_demo.mp4) | Video demo siklus Purple Team Loop |
 | [`docs/presentation-final/slides.pdf`](docs/presentation-final/slides.pdf) | Slide presentasi final |
 
