@@ -2,7 +2,7 @@
 
 Dokumen ini mencatat siklus Purple Team Loop (baseline → serangan → deteksi → analisis/mitigasi → verifikasi) untuk ketiga skenario pada [`attack_plan.md`](redteam/attack_plan.md), sebagai sumber data lapangan yang dirangkum dalam [`docs/final/Incident_report.pdf`](final/Incident_report.pdf) Bagian 4–6.
 
-Seluruh waktu dicatat dalam UTC. Seluruh pengujian memakai Ubuntu lab `192.168.11.101`, Kali `192.168.11.100`, Security Onion `192.168.11.200`, dan data dummy/sintetis.
+Seluruh waktu dicatat dalam UTC. Seluruh pengujian memakai Ubuntu lab `192.168.11.101`, Kali `192.168.11.100`, Security Onion, dan data dummy/sintetis.
 
 ---
 
