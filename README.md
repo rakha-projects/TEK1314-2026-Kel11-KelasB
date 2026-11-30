@@ -26,7 +26,7 @@ Temuan utama: kontrol jaringan (UFW, perubahan port SSH, Fail2ban) efektif menah
 | [`docs/redteam/attack_plan.md`](docs/redteam/attack_plan.md) | Hipotesis resmi tiga skenario serangan (S1–S3) |
 | [`docs/purple-team-log.md`](docs/purple-team-log.md) | Catatan baseline → serangan → deteksi → mitigasi → verifikasi per skenario |
 | [`docs/final/Incident_report.pdf`](docs/final/Incident_report.pdf) | Incident Report final (struktur NIST SP 800-61r2) |
-| [`docs/final/video_demo.mp4`](docs/final/video_demo.mp4) | Video demo siklus Purple Team Loop |
+| [Video Demo (Google Drive)](https://drive.google.com/file/d/1wEJlyFnBjP_jpyIm7JA44LWOqz4vmRRJ/view?usp=sharing) | Video demo siklus Purple Team Loop |
 | [`docs/presentation-final/slides.pdf`](docs/presentation-final/slides.pdf) | Slide presentasi final |
 
 ## Tim Kelompok 11
